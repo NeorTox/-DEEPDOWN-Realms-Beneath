@@ -26,4 +26,4 @@ The current mine scene is still landscape-oriented even though portrait Android 
 
 ## Status
 
-This repository documents design decisions, assets and milestone scope. It does **not** represent a verified Android APK or production-ready playable release. Automated source tests pass for the v0.3.5 settlement/network milestone, but a production build and physical Android-device test remain unverified.
+This repository documents design decisions, assets and milestone scope. It does **not** represent a verified Android APK or production-ready playable release. 25 automated source tests pass for the v0.3.5 settlement/network milestone, but a production build and physical Android-device test remain unverified.
