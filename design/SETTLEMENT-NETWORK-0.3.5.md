@@ -34,4 +34,4 @@ The network, migration and journey state are implemented in the UI/data simulati
 
 ## Validation
 
-The v0.3.5 source package passes 24 automated tests, including migration arrival, route prerequisites, resident-specific travel duration, journey persistence and UI wiring. A production Vite build and Android APK/device test are not verified in this environment.
+The v0.3.5 source package passes 25 automated tests, including migration arrival, route prerequisites, resident-specific travel duration, journey persistence and UI wiring. A production Vite build and Android APK/device test are not verified in this environment.
