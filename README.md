@@ -1,30 +1,35 @@
 # DEEPDOWN — Realms Beneath
 
-A design and milestone documentation repository for **DEEPDOWN — Realms Beneath**, an Android-first 2D pixel-art fantasy mining game.
+**DEEPDOWN is an Android-only, portrait-first 2D fantasy mining game.** Phones are the only player platform. The intended release is an installable Android APK, with touch input, phone-scale menus and local saves.
 
-> **Important:** Images in this repository are static visual concepts, not captures from a verified running build. The latest game source is distributed separately as a versioned ZIP because the available GitHub write action supports text files, not binary source uploads.
+Desktop computers may be used to edit source, run tests and build the APK. A local browser preview is a development tool only; there is no PC or desktop game release.
 
-## Core direction
+## Latest milestone — v0.4.0 Portrait Android Foundation
 
-- Detailed pixel-art mining with a Terraria-inspired excavation feel.
-- Cozy settlements and crafting influenced by Stardew Valley and Graveyard Keeper.
-- Manual, tool-specific mining with durability and material hardness.
-- Lighting, visibility, excavation and underground exploration.
-- A handcrafted miner's field-journal interface using parchment, timber, iron and brass.
+- The mining environment now uses a tall portrait cave backdrop.
+- The existing destructible rock-face texture is rotated visually for portrait display while its underlying pixel coordinates remain unchanged, preserving compatibility with existing mine-save data.
+- Touch points are transformed back into the original rock-art coordinate system before mining damage is applied.
+- The Android MainActivity orientation patch now locks to portrait.
+- The mining HUD has a portrait layout: compact resource strip, five touch navigation buttons, target information and a two-row tool/depth dock.
+- Town movement is touch-first: tap a path, resident or workplace.
+- Portrait transform and Android-only policy checks have dedicated automated tests.
 
-## Project milestones
+## Earlier milestones
 
-- **v0.3.3 — Field Ledger UI:** parchment Journal/Inventory, timber-and-brass Workshop and selected CC0 cartography emblems. See [UI asset shortlist](design/UI-ASSET-SHORTLIST.md).
-- **v0.3.4 — Crystalgrave residents:** Hesta Vale, Bram Copperhand, Mira Fen and Orin Pike with individual dialogue.
-- **v0.3.5 — Frontier Settlement Network:** mineral discoveries reveal routes; establishing outposts triggers resident migration and player-scheduled travel. See [Settlement Network](design/SETTLEMENT-NETWORK-0.3.5.md).
-- **v0.3.6 — Explorable Crystalgrave:** a separate Phaser town scene, generated Crystalgrave environment, four distinct prototype resident models with walk cycles, schedule-driven movement, tap-to-walk/keyboard movement, resident dialogue and service interactions. See [Town Scene milestone](design/TOWN-SCENE-0.3.6.md).
+- **v0.3.3 — Field Ledger UI:** parchment Journal/Inventory, timber-and-brass Workshop and selected CC0 cartography emblems.
+- **v0.3.4 — Crystalgrave residents:** Hesta Vale, Bram Copperhand, Mira Fen and Orin Pike with dialogue.
+- **v0.3.5 — Frontier Settlement Network:** discoveries reveal routes; establishing outposts triggers resident migration and individual journeys.
+- **v0.3.6 — Explorable Crystalgrave:** a Phaser town scene with resident prototypes, schedules, tap-to-walk and workplace interactions.
+- **v0.3.8 — Android Playtest Kit:** Capacitor debug-build preparation and GitHub Actions workflow.
 
 ## Current boundaries
 
-The v0.3.6 town scene is a first playable slice. It uses authored movement points rather than collision-aware pathfinding; resident models are prototype pixel-style sprites rather than finished production sprite sheets. Only Crystalgrave has a rendered town scene. Other settlements remain in the saved network simulation, and their own town maps, animated vehicles, roads/rails and visible travel scenes are still future work.
+The v0.4.0 portrait conversion is source-implemented, but a production Vite build, Capacitor sync, APK generation and physical Android test remain unverified. The current Crystalgrave town still uses a landscape environment plate scaled into portrait; a dedicated portrait town map is still needed. Resident sprites are prototypes, and full directional sheets, collision-aware pathfinding and visible transport animation remain future work.
 
-The mine scene remains landscape-oriented even though portrait Android was an earlier product goal. A proper portrait conversion requires reworking the mine camera and controls rather than merely changing the orientation flag.
+The first content slice is only the beginning of Chapter I. The ten-chapter, ten-hours-per-chapter goal is not complete.
 
-## Status
+## Current source validation
 
-The v0.3.6 source package passes 28 automated tests and JavaScript syntax checks. A Vite production build, Capacitor sync, APK build and physical Android-device test are not verified in this environment. This repository documents project milestones and does not represent a production-ready playable release.
+The source package passes 37 automated tests and JavaScript syntax checks. The Android debug build requires Node.js 22+, JDK 21+ and an installed Android SDK configured through ANDROID_HOME or ANDROID_SDK_ROOT. The development environment used for this milestone has no Android SDK/ADB/Gradle configured and no npm dependency cache, so the Vite/Capacitor/Gradle build and device test are still outstanding.
+
+The latest downloadable source package is version **v0.4.0 Portrait Android Foundation**. This repository documents the design and milestones; it does not contain a verified APK or production-ready game release.
